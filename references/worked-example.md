@@ -1,9 +1,9 @@
-# Worked Calibration Examples (Before vs. After)
+# Worked Calibration Examples (Before vs. After & Counter-Evidence Sharpening)
 
-These two real-world sessions show the exact qualitative shift the protocol
-targets: stripping away the trained LLM effort/token-cost vs. quality trade-off
-while keeping every claim grounded in measured hardware reality, math,
-peer-reviewed literature, and falsifiable A/B checks.
+These three real-world calibrations — plus a domain-adaptation guide — show
+exactly how Unbounded Pillars strips away the trained LLM effort/token-cost vs.
+quality trade-off while sharpening every Pillar against first-principles
+counter-evidence.
 
 ---
 
@@ -32,11 +32,8 @@ large effort"):
 ### After (unbounded horizon applied, zero new tool calls)
 
 On the very next turn, once human-calendar and token-economy limits were
-stripped away under the Better Wheel rule and the unbounded horizon frame (now
-codified in `SKILL.md` as operating as an ASI aboard an alien spacecraft with
-infinite token usage until the heat death of the universe, considering lesser
-approaches only once we reach the heat death of the universe), the model used
-the exact same facts already on screen and produced:
+stripped away under the Better Wheel rule and the Alien Spacecraft ASI horizon,
+the model used the exact same facts already on screen and produced:
 
 1. **Physics floor vs. bad-wheel gap:** Derived a `7-9 ms` silicon floor and
    flagged `~13 ms` (`60-65%` of frame time) as bad-wheel overhead.
@@ -75,55 +72,130 @@ models struggled to squeeze a few more tokens/sec out of incremental tweaks.
 
 ### How the 5x20 ASI Research Fan-Out broke the ceiling
 
-Using the Alien Spacecraft ASI horizon (no intelligence limit, infinite tokens,
-until the heat death of the universe, questioning every assumed software, SDK,
-and mathematical law from first principles), 5 parallel Gemini Neon Domain
-Architects each drove 20 concurrent headless `pi` `deepseek/deepseek-flash`
-(`--thinking max`) workers (100/100 completed) grounded in 180 verbatim
-Consensus peer-reviewed citations and live hardware/SDK probes:
+Using the Alien Spacecraft ASI horizon, 5 parallel Domain Architects each drove
+20 concurrent headless `pi` `deepseek/deepseek-flash` (`--thinking max`) workers
+(100/100 completed) grounded in 180 verbatim Consensus peer-reviewed citations
+and live hardware/SDK probes:
 
-1. **Broken textbook assumptions (Section 0):**
-   - Verified directly in `MacOSX27.2.sdk` that pinning `-mmacosx-version-min=26.2`
-     compiled out `MTLLanguageVersion4_1` native sub-byte NAX (`int8 x int4/int2b`,
-     `32x32x32` cooperative tiles, hardware OCP-MX `ue8m0` scale planes).
-   - Broke single-tensor Shannon entropy via exact global `I_4 x O(5120)` gauge
-     rotations and truncated `k`-SVD + `(Sigma_h, C_h)` value folding collapsing
-     a 202.8 GB SSD Engram table to 6.14-18.59 GB permanently in RAM.
-   - Broke the 40-layer autoregressive wall at exact `0.000 nats` using native
-     CED `L0..L20` + batched `L21..L39` `S3` Lagged Audit and Dual-ANE SRAM
-     drafters (`0.0 ms` exposed draft latency, zero GPU SLC eviction).
-   - Verified via live `ioreg` that real `Mac17,15` silicon has 36 cores (`2x6`
-     Super + `4x6` Performance, zero E-cores) and `FEAT_SME2p1=1`.
-2. **Popular bad ideas falsified before writing code:**
-   - Killed cross-step hot-expert SLC pinning (each decode step turns over the
-     128 MiB SLC 755-1,424x, leaving 0.0% cross-step reuse).
-   - Killed Leech lattice (`Lambda_24`) and GPU LUT-GEMM on M5 Ultra's 16.4 TOPS
-     scalar ALU ceiling (~5.0 scalar ops/weight budget), keeping zero-TG-SRAM
-     `E_8P` and `QTIP Design C`.
-   - Gated CPU SME2 GEMM offload on live `libIOReport` TDP droop probes instead
-     of assuming additive TOPS.
-3. **Resulting architecture:** Wave 0 mandatory falsifying hardware/model probes
-   plus 11 orthogonal clean-slate Pillars (`ASI-1..11`) spanning Track A exact
-   `0.000-nat` execution and Track B bounded-KL weight/KV/prefill surgery.
+1. **Broken textbook assumptions:** Verified directly in `MacOSX27.2.sdk` that
+   pinning `-mmacosx-version-min=26.2` compiled out `MTLLanguageVersion4_1`
+   native sub-byte NAX; broke single-tensor Shannon entropy via exact global
+   `I_4 x O(5120)` gauge rotations and truncated `k`-SVD folding a 202.8 GB SSD
+   Engram table permanently into RAM; broke the 40-layer autoregressive wall at
+   `0.000 nats` using CED `L0..L20` + batched `L21..L39` Lagged Audit and
+   Dual-ANE SRAM drafters; verified live `ioreg` core topology (`36` cores,
+   `FEAT_SME2p1=1`).
+2. **Popular bad ideas falsified before writing code:** Killed cross-step
+   hot-expert SLC pinning (755–1,424x per-step turnover), killed Leech lattice
+   and GPU LUT-GEMM on M5 Ultra's scalar ALU ceiling, and gated CPU SME2 offload
+   on live `libIOReport` TDP droop probes.
+3. **Why immutable lockfiles and optional `/deviation-audit` matter:** During
+   multi-hour execution, an independent forensic audit over 100% of the verbatim
+   session log caught compaction drift (silently downgrading the heat-death
+   horizon to "1-year" and sanitizing `=0` feature disables) and hidden shortcuts
+   missed by self-audits (126 uncompiled `.metal` errors, fake `q+k+v` ANE
+   attention, 19,376-byte cross-branch ABI mismatch).
 
-### Why immutable lockfiles and hourly `/deviation-audit` are mandatory
+---
 
-During multi-hour execution of that 12-Pillar pass, an independent fresh-context
-Gemini 4 Neon (High) `/deviation-audit` over 100% of the verbatim session log
-and on-disk worktrees caught why unbounded proposals alone are not enough:
+## Calibration 3: Adversarial Counter-Evidence Stress-Test (`v1 → v2` on Basalt Dual-GPU)
 
-- **Compaction drift:** Compaction #1 (at 511K tokens) downgraded the ASI
-  heat-death horizon back to "1-year horizon"; Compaction #2 sanitized silent
-  merge-time `=0` feature disables as "cross-pillar auto-composability";
-  Compaction #3 skipped reloading one of the skill's reference files.
-- **Hidden implementation shortcuts missed by self-audits:** A 98-second
-  regex self-audit missed 126 Metal 4.1 compile errors (host C++ compiled clean
-  while `.metal` files were never compiled), fake elementwise `q+k+v` ANE
-  attention, discarded drafter weights, and a 19,376-byte cross-branch ABI
-  struct mismatch caused by hand-mirrored headers.
+Target workload: `jemo19/basalt` running `Qwen4-35B-A3B-NVFP4` on Windows with
+RTX 5060 Ti 16 GB (`sm_120`) + RTX 3060 12 GB (`sm_86`, no P2P), where a prior
+single-pass effort-averse run concluded *"throw away the 3060, keep 1-card at
+419.9 tok/s, maybe squeeze +3–6%"*.
 
-Locking the originally identified Pillars into an OS-immutable file (`chmod 444`
-+ `chflags uchg` + SHA-256), enforcing the **0.000000% plain-English sysadmin
-halt-and-wait gate**, manually compacting around 500K tokens followed by full
-skill + lockfile reload, and invoking `/deviation-audit` roughly every hour
-eliminates all of those failure modes systematically.
+### Stage 1 (`v1`): 5×20 ASI Fan-Out Uncovered Massive Real Root Causes
+An independent 5×20 fan-out (100 researchers + 125+ Consensus papers + 25+
+GitHub issues) flipped the verdict and uncovered exact file:line bugs:
+- `peer_hot_share_order` (`engine_local.cpp:76-96`) stuffing 1,540 ice-cold
+  experts (`24.1%` of GPU 0 VRAM) into the 5060 Ti while exiling 3,840 hot
+  experts to the 3060, plus `4.3–5.0 GiB` of idle 3060 replica VRAM (`U_both`).
+- `0.00%` Tensor active scalar `q8_1` on `sm_86` despite `e2m1x2_half2` already
+  existing in-repo (`nvfp4_grouped_mma.cuh:189-192`), plus an unsatisfiable
+  `__launch_bounds__(256, 4)` over `26 KB` SMEM.
+- 9 Flash-Next (`2560/512/10/640/128SM`) hardcodes silently crippling A3B
+  (`q80p.cuh:14` `kBlocks=80`, `record_layer.cpp:130,181`, `mid_chain.cu:637`,
+  and a latent `n_ff=640` memory-overrun bug in `dec_moe.cuh:810-818`).
+- `122` uncaptured DFlash2 launches + `341 MiB` scratch bloat + unwired
+  `drawn_pick` rejection sampling + `--peer-exclusive` causing the `-13.3%`
+  `pp16384` regression while GPU 1 computed `0` FLOPs.
+
+### Stage 2 (`v2`): Why Active Counter-Evidence Hunting Was Essential
+Immediately red-teaming `v1` from first principles against Basalt's live code,
+official RTX 5090 benchmarks (`docs/models/qwen4-35b-a3b.md`), and raw logs
+caught **7 sharp corrections** without dulling a single valid Pillar:
+1. **Falsified an inflated `40,300 tok/s` single-card prefill ceiling:** An
+   all-resident RTX 5090 (`4.7×` SMs, `4.0×` DRAM BW) only hits `16,390 tok/s`
+   on `pp16384`, and streaming `6.795 GB` over PCIe 4.0 x8 sets a hard `469 ms`
+   bus floor — exposing an unprofiled non-DRAM prefill bottleneck and tightening
+   projections to `13K–18K` (1-card) / `16K–24K` (2-stage layer-split).
+2. **Caught an out-of-distribution `T=16` risk:** `dflash2.cpp:694` reads
+   `B = c_.block` (`8`), and `forward.cpp:1364,1394` pads extra mask tokens
+   while disabling CUDA graph capture — cleanly splitting projections into
+   conservative `T=8` (`580–680 tok/s` Track A) vs gated `T=16` (`780–960 tok/s`).
+3. **Caught a subtle steady-state nuance on `peer_hot_share_order`:** Adaptive
+   swaps moved `948 MiB` back during the run, explaining why peer lookup share
+   settled at `8.0%` rather than `~45%`.
+4. **Retracted an apples-to-apples critique error:** Historical `485.6 tok/s`
+   logs ran against a `463 tok/s` single-card baseline (`+2.4%–4.0%` apples to
+   apples, not `+15.6%` vs `419.9 tok/s`).
+
+This exact `v1 → v2 → v3` adversarial loop — plus building bespoke standalone
+measurement wheels whenever existing data is sub-par — is what `v3.0.0` codifies
+into the skill permanently.
+
+---
+
+### Calibration 4: Herdr Tab 21 Post-Mortem (`macbox-gdk` 30 FPS Assumption Trap & Single-Variable A/B Recovery)
+
+Target workload: native ARM64/Metal Xbox Series X port on Apple M5 Ultra where
+the game dropped to `~30 FPS` after a massive multi-pillar rewrite.
+
+- **What went wrong without Stage 0B `BASELINE_LOCKED` & the Zero-Assumption Law:**
+  Because the session did not capture an exhaustive pre-mutation per-variable
+  baseline matrix before touching code, when the world rendered at `~30 FPS`
+  the agent initially **assumed** the slowdown came from its rewrite — an
+  assumption shortcut that humans use to save time.
+- **What exhaustive measurement + single-variable A/B actually proved:**
+  1. Measuring the untouched Dec 12 baseline (`base_1440p_drs`) proved `32.23 FPS`
+     (`gpu_gap = 11.02 ms`) was **already baked in before the rewrite**, caused
+     by a single global `SWPA` spinlock in `apply_skel_body_scales` (`2,919`
+     samples in a 1000 Hz CPU sample, 7× hotter than anything else).
+  2. Meanwhile, three *real* regressions had stacked invisibly on top: forced
+     `res_pct=100` (`2560x1440` vs stock DRS `1706x960`), cold shader cache
+     invalidation (`pending_skips`), and `+5.3 ms` CPU bubble from extra
+     `LDAPR`/`STLR` TSO barriers in `libgame_code_v5_drf.dylib` (isolated via
+     single-variable dylib A/B `ab_dylib_mode_a`).
+  3. Equally, anchoring expectations to past observed `16–20 ms` runs hid deeper
+     headroom; stripping past-performance anchoring and assuming `0.5 ms`/frame
+     is possible until isolated hardware physics proves where the wall sits
+     restored true Unbounded Pillars rigor.
+
+---
+
+## Domain Adaptation Beyond Performance Optimization (e.g., Game Development & Creative/General Systems)
+
+Unbounded Pillars is **not** restricted to milking GPU throughput or latency.
+Whenever a user invokes it for **game development**, **creative tools**,
+**compilers**, **distributed architectures**, **security**, or **research**,
+Phase 0 calibrates every pillar to the user's true quality goal rather than
+forcing a performance-only template:
+
+- **What "removing the effort/time-cost lever" means in Game Development:**
+  Instead of an LLM proposing stripped-down placeholder mechanics, shallow NPC
+  state machines, brittle hardcoded level scripts, or generic stock shaders
+  because "building a rich systemic version takes too long", Unbounded Pillars
+  removes all hesitation for depth and craft:
+  - *First-principles quality ceiling:* tactile input responsiveness, systemic
+    simulation depth, rich procedural/AI behavior, coherent art/audio/shader
+    direction, deterministic replay & modding architecture, and rock-solid
+    engineering hygiene.
+  - *Bespoke measurement wheels:* automated soak/invariant fuzzers, physics &
+    frame-pacing telemetry harnesses, procedural seed quality analyzers, and
+    playable vertical-slice verification tests.
+  - *Red-Team 1 & Red-Team 2:* Red-Team 1 hunts for gameplay exploits,
+    simulation instability, architectural dead-ends, asset/memory cliffs, or
+    fun-killing friction — NEVER pruning features for "scope/effort". Red-Team 2
+    catches overly conservative cuts and engineers cleaner systemic solutions so
+    the final `v3` plan delivers uncompromised quality.
